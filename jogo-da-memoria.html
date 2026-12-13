@@ -15,6 +15,7 @@ h1{color:var(--navy);margin:0 0 6px}.intro{color:var(--muted);margin:0 0 20px}
 .panel{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 .score{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:bold}
 button{border:0;border-radius:8px;background:var(--cyan);color:#fff;font-weight:bold;padding:11px 16px;cursor:pointer}button:hover{background:#1b8d88}
+.secondary{background:var(--navy)}.secondary:hover{background:#1b4264}[hidden]{display:none!important}
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(480px,100%);margin:auto}
 .card{aspect-ratio:1;border:0;border-radius:12px;padding:0;background:#173e5a;color:#fff;font-size:clamp(28px,8vw,44px);box-shadow:0 4px 10px #10243a22;position:relative;transform-style:preserve-3d;transition:transform .25s}
 .card:before{content:"CN";position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#176b87,#25a6a1);backface-visibility:hidden}
@@ -28,15 +29,16 @@ button{border:0;border-radius:8px;background:var(--cyan);color:#fff;font-weight:
 <header><div class="wrap"><strong>Conexão Notícias</strong> · <a href="index.html">Página inicial</a></div></header>
 <main class="wrap">
   <h1>Jogo da memória</h1>
-  <p class="intro">Encontre os oito pares iguais.</p>
-  <div class="panel"><div class="score">Jogadas: <span id="moves">0</span></div><div class="score">Pares: <span id="pairs">0</span>/8</div><button id="restart" type="button">Recomeçar</button></div>
+  <p class="intro">Complete cinco fases. Cada fase aumenta o número de pares.</p>
+  <div class="panel"><div class="score">Fase: <span id="level">1</span>/5</div><div class="score">Jogadas nesta fase: <span id="moves">0</span></div><div class="score">Total de jogadas: <span id="total-moves">0</span></div><div class="score">Pares: <span id="pairs">0</span>/<span id="pair-total">4</span></div><button id="next" type="button" hidden>Próxima fase</button><button id="restart" class="secondary" type="button">Recomeçar jogo</button></div>
   <div class="board" id="board" aria-label="Tabuleiro do jogo da memória"></div>
   <p class="message" id="message" role="status"></p>
 </main>
 <footer><div class="wrap"><strong>Conexão Notícias</strong> · <a href="como-publicar.html">Como publicar notícias</a></div></footer>
 <script>
-const symbols=["⚽","🎵","📍","🏛️","📚","⚡","🌊","🎙️"];
-let first=null,second=null,locked=false,moves=0,pairs=0;
+const symbols=["⚽","🎵","📍","🏛️","📚","⚡","🌊","🎙️","🏀","🎭","🌟","🎨"];
+const phasePairs=[4,6,8,10,12];
+let first=null,second=null,locked=false,moves=0,totalMoves=0,pairs=0,phase=0,phaseComplete=false,mismatchTimer=null;
 
 function shuffle(items){
   const copy=[...items];
@@ -47,58 +49,95 @@ function shuffle(items){
   return copy;
 }
 
-function start(){
+function updateScore(){
+  document.getElementById("level").textContent=String(phase+1);
+  document.getElementById("moves").textContent=String(moves);
+  document.getElementById("total-moves").textContent=String(totalMoves);
+  document.getElementById("pairs").textContent=String(pairs);
+  document.getElementById("pair-total").textContent=String(phasePairs[phase]);
+}
+
+function startPhase(){
+  if(mismatchTimer!==null){
+    clearTimeout(mismatchTimer);
+    mismatchTimer=null;
+  }
   const board=document.getElementById("board");
   board.replaceChildren();
-  first=null;second=null;locked=false;moves=0;pairs=0;
-  document.getElementById("moves").textContent="0";
-  document.getElementById("pairs").textContent="0";
+  first=null;second=null;locked=false;moves=0;pairs=0;phaseComplete=false;
+  document.getElementById("next").hidden=true;
   document.getElementById("message").textContent="";
-  shuffle([...symbols,...symbols]).forEach((symbol,index)=>{
+  updateScore();
+  const phaseSymbols=symbols.slice(0,phasePairs[phase]);
+  shuffle([...phaseSymbols,...phaseSymbols]).forEach((symbol,index)=>{
     const card=document.createElement("button");
     card.type="button";
     card.className="card";
     card.dataset.symbol=symbol;
     card.setAttribute("aria-label","Carta "+(index+1)+", virada para baixo");
-    card.innerHTML="<span>"+symbol+"</span>";
+    const face=document.createElement("span");
+    face.textContent=symbol;
+    card.appendChild(face);
     card.addEventListener("click",flip);
     board.appendChild(card);
   });
 }
 
+function restartGame(){
+  phase=0;
+  totalMoves=0;
+  startPhase();
+}
+
 function flip(event){
   const card=event.currentTarget;
-  if(locked||card===first||card.classList.contains("matched")) return;
+  if(locked||phaseComplete||card===first||card.classList.contains("matched")) return;
   card.classList.add("flipped");
   card.setAttribute("aria-label","Carta virada: "+card.dataset.symbol);
   if(!first){first=card;return;}
-  second=card;moves++;
-  document.getElementById("moves").textContent=moves;
+  second=card;moves++;totalMoves++;
+  updateScore();
   if(first.dataset.symbol===second.dataset.symbol){
     first.classList.add("matched");
     second.classList.add("matched");
     first.setAttribute("aria-label","Par encontrado: "+first.dataset.symbol);
     second.setAttribute("aria-label","Par encontrado: "+second.dataset.symbol);
     pairs++;
-    document.getElementById("pairs").textContent=pairs;
     first=null;second=null;
-    if(pairs===symbols.length){
-      document.getElementById("message").textContent="Parabéns! Você encontrou todos os pares em "+moves+" jogadas.";
+    if(pairs===phasePairs[phase]){
+      phaseComplete=true;
+      if(phase===phasePairs.length-1){
+        document.getElementById("message").textContent="Parabéns! Você venceu todas as fases em "+totalMoves+" jogadas.";
+        document.getElementById("next").textContent="Jogar novamente";
+      }else{
+        document.getElementById("message").textContent="Fase concluída em "+moves+" jogadas! Prepare-se para o próximo desafio.";
+        document.getElementById("next").textContent="Próxima fase";
+      }
+      document.getElementById("next").hidden=false;
     }
   }else{
     locked=true;
-    setTimeout(()=>{
+    mismatchTimer=setTimeout(()=>{
       first.classList.remove("flipped");
       second.classList.remove("flipped");
       first.setAttribute("aria-label","Carta virada para baixo");
       second.setAttribute("aria-label","Carta virada para baixo");
       first=null;second=null;locked=false;
+      mismatchTimer=null;
     },700);
   }
 }
 
-document.getElementById("restart").addEventListener("click",start);
-start();
+document.getElementById("restart").addEventListener("click",restartGame);
+document.getElementById("next").addEventListener("click",()=>{
+  if(phase===phasePairs.length-1){
+    restartGame();
+    return;
+  }
+  phase++;
+  startPhase();
+});
+restartGame();
 </script>
 </body>
 </html>
