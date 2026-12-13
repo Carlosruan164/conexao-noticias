@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Conexão Notícias — informação com contexto, do Maranhão para o Brasil.">
+<title>Conexão Notícias | Informação que aproxima</title>
+<style>
+:root{--navy:#10243a;--blue:#176b87;--cyan:#25a6a1;--ink:#172433;--muted:#647383;--paper:#f4f7f9;--line:#e1e8ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.top{background:var(--navy);color:#d9e7ef;font-size:13px;padding:8px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line)}.brandrow{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;flex:none}
+.mark svg{width:42px;height:42px}
+h1{font-size:25px;line-height:1.05;margin:0;color:var(--navy);letter-spacing:-.7px}.tag{font-size:12px;color:var(--muted);margin-top:4px}
+.live{font-size:12px;font-weight:bold;color:#167b70;background:#e8f7f3;border-radius:30px;padding:8px 12px}
+nav{border-top:1px solid var(--line);display:flex;gap:26px;overflow:auto;padding:12px 0;font-size:14px;font-weight:700;white-space:nowrap}nav a:hover{color:var(--cyan)}
+main{padding:28px 0 54px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--cyan)}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-bottom:30px}
+.lead{min-height:330px;background:linear-gradient(120deg,rgba(9,34,54,.94),rgba(18,94,112,.78)),radial-gradient(circle at 80% 15%,#65c8ba,#163c5a);border-radius:16px;padding:30px;color:white;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.lead:after{content:"CN";position:absolute;right:20px;top:5px;font-size:150px;font-weight:900;color:#ffffff12;letter-spacing:-12px}
+.lead h2{font-size:clamp(26px,4vw,42px);line-height:1.1;max-width:620px;margin:10px 0}.lead p{color:#d9e8ed;max-width:600px;margin:0 0 16px}.pill{display:inline-block;background:#d9f4ef;color:#126c66;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800;width:max-content}
+.side{display:grid;gap:14px}.sidecard{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center}.sidecard h3{margin:8px 0 5px;font-size:19px;line-height:1.2}.sidecard p{margin:0;color:var(--muted);font-size:13px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.sectionhead h2{font-size:22px;margin:0;color:var(--navy)}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.thumb{height:125px;background:linear-gradient(135deg,#d8e9ee,#a9d6d1);display:grid;place-items:center;color:#176b87;font-size:35px;font-weight:900}.content{padding:17px}.content h3{font-size:18px;line-height:1.25;margin:8px 0}.content p{font-size:13px;color:var(--muted);margin:0}.meta{font-size:11px;color:#80909c;margin-top:13px}
+.notice{margin-top:24px;border:1px dashed #a9bbc6;background:#edf3f6;padding:15px 17px;border-radius:12px;color:#536675;font-size:12px}
+footer{background:var(--navy);color:#d9e7ef;padding:30px 0}footer strong{font-size:18px}footer p{font-size:13px;color:#b9cbd6;max-width:650px}footer small{color:#91a9b8}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.lead{min-height:300px}.grid{grid-template-columns:1fr 1fr}.brandrow{align-items:flex-start}.live{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top .wrap{font-size:11px}.lead{padding:22px}.side{grid-template-columns:1fr 1fr}.sidecard{padding:14px}.sidecard h3{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>MARANHÃO • BRASIL</span><span>Informação com contexto, do nosso lugar para todo o país.</span></div></div>
+<header><div class="wrap">
+ <div class="brandrow"><a class="logo" href="#" aria-label="Conexão Notícias, página inicial"><div class="mark" aria-label="Símbolo CN">
+<svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+  <path d="M43 10a25 25 0 1 0 8 39" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
+  <path d="M27 20h18v7H34v10h11v7H27z" fill="#25d5d0"/>
+  <path d="M48 20h7v24h-7z" fill="white"/>
+</svg></div><div><h1>CONEXÃO NOTÍCIAS</h1><div class="tag">Informação que aproxima.</div></div></a><span class="live">JORNALISMO COM RESPONSABILIDADE</span></div>
+ <nav aria-label="Navegação principal"><a href="#maranhao">Maranhão</a><a href="#sao-mateus">São Mateus e região</a><a href="#brasil">Brasil</a><a href="#politica">Política</a><a href="#economia">Economia</a><a href="#esportes">Esportes</a><a href="#cultura">Cultura</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="hero">
+  <article class="lead"><span class="pill">DESTAQUE EDITORIAL</span><h2>As notícias que importam começam perto de você.</h2><p>Um espaço para acompanhar o Maranhão, entender o Brasil e descobrir histórias que merecem ser contadas.</p></article>
+  <div class="side">
+   <article class="sidecard"><span class="eyebrow">Maranhão</span><h3>Olhar atento para as cidades e comunidades maranhenses</h3><p>Notícias locais, serviços públicos, cultura e cotidiano.</p></article>
+   <article class="sidecard"><span class="eyebrow">Brasil</span><h3>Contexto para compreender os principais acontecimentos</h3><p>Informação nacional explicada com clareza e responsabilidade.</p></article>
+  </div>
+ </div>
+ <div class="sectionhead" id="maranhao"><h2>Últimas notícias</h2><span>Áreas de cobertura</span></div>
+ <div class="grid">
+  <article class="card"><div class="thumb">MA</div><div class="content"><span class="eyebrow">Maranhão</span><h3>Notícias da sua região em primeiro lugar</h3><p>Espaço para reportagens sobre municípios, comunidades, infraestrutura e serviços.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+  <article class="card" id="brasil"><div class="thumb">BR</div><div class="content"><span class="eyebrow">Brasil</span><h3>O que acontece no país, explicado sem complicação</h3><p>Espaço para acompanhar decisões, fatos nacionais e seus impactos no dia a dia.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+  <article class="card" id="politica"><div class="thumb">POL</div><div class="content"><span class="eyebrow">Política</span><h3>Transparência, decisões públicas e cidadania</h3><p>Reportagens com fontes identificadas, contexto e diferentes perspectivas.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+  <article class="card" id="economia"><div class="thumb">R$</div><div class="content"><span class="eyebrow">Economia</span><h3>Informação útil sobre trabalho, renda e negócios</h3><p>Conteúdo para entender indicadores e assuntos que afetam as famílias.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+  <article class="card" id="esportes"><div class="thumb">⚽</div><div class="content"><span class="eyebrow">Esportes</span><h3>Do esporte local às grandes competições</h3><p>Resultados, histórias, calendário e cobertura esportiva.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+  <article class="card" id="cultura"><div class="thumb">♪</div><div class="content"><span class="eyebrow">Cultura</span><h3>A riqueza cultural do Maranhão e do Brasil</h3><p>Festas populares, música, arte, patrimônio e personagens.</p><div class="meta">CONTEÚDO DEMONSTRATIVO • SEM NOTÍCIA PUBLICADA</div></div></article>
+ </div>
+
+ <section id="sao-mateus" style="margin-top:30px">
+  <div class="sectionhead"><h2>São Mateus e região</h2><span>Jornalismo perto de você</span></div>
+  <div class="grid">
+   <article class="card"><div class="thumb">SM</div><div class="content"><span class="eyebrow">São Mateus do Maranhão</span><h3>O que acontece na cidade</h3><p>Espaço para notícias da prefeitura, bairros, educação, saúde, infraestrutura e serviços.</p><div class="meta">EDITORIA LOCAL</div></div></article>
+   <article class="card"><div class="thumb">📍</div><div class="content"><span class="eyebrow">Região</span><h3>Municípios vizinhos em pauta</h3><p>Cobertura de acontecimentos relevantes nas cidades próximas e comunidades da região.</p><div class="meta">EDITORIA REGIONAL</div></div></article>
+   <article class="card"><div class="thumb">🎙</div><div class="content"><span class="eyebrow">Comunidade</span><h3>Histórias de quem vive aqui</h3><p>Espaço para cultura, iniciativas locais, eventos e personagens da comunidade.</p><div class="meta">REPORTAGEM E PARTICIPAÇÃO</div></div></article>
+  </div>
+ </section>
+ <div class="notice"><strong>Nota editorial:</strong> esta é a primeira versão demonstrativa do portal. Os cartões acima são exemplos de editorias, não notícias reais. Antes de publicar reportagens, confirme informações com fontes confiáveis, identifique autoria e data, corrija erros publicamente e respeite a privacidade das pessoas.</div>
+</main>
+<footer><div class="wrap"><strong>Conexão Notícias</strong><p>Jornalismo local e nacional com clareza, responsabilidade e respeito ao leitor.</p><small>© 2026 Conexão Notícias • Projeto inicial</small></div></footer>
+</body>
+</html>
