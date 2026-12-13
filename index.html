@@ -43,6 +43,11 @@ h1,h2,h3,p{margin-top:0}
 .section-heading h2{margin:5px 0 0;font:700 clamp(28px,4vw,39px)/1.1 Georgia,serif;letter-spacing:-1px}
 .section-heading p{margin:0;color:var(--muted);font-size:13px}
 .filters{display:flex;align-items:center;gap:9px;overflow:auto;padding:2px 0 16px}
+.catalog-switch{display:flex;gap:12px;margin:0 0 20px}
+.catalog-tab{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);font:700 17px Georgia,serif;text-align:left;cursor:pointer}
+.catalog-tab small{display:block;margin-top:4px;color:var(--muted);font:12px "Trebuchet MS",Arial,sans-serif}
+.catalog-tab[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:white}
+.catalog-tab[aria-pressed="true"] small{color:#e2eadc}
 .filter{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:white;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
 .filter[aria-pressed="true"],.filter:hover{border-color:var(--green);background:var(--green);color:white}
 .search{width:min(260px,100%);margin-left:auto;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:white;outline-color:var(--green)}
@@ -74,6 +79,7 @@ footer small{color:#d2c2b5}
 :focus-visible{outline:3px solid #467a46;outline-offset:3px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px;gap:24px}.hero h1{font-size:clamp(44px,12vw,66px)}.hero-art{min-height:290px}.bowl{width:200px;height:200px;font-size:90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr;gap:0;padding:24px}.about-art{min-height:110px;font-size:70px}nav{gap:15px}}
 @media(max-width:520px){.top .wrap{justify-content:center}.brandrow{min-height:70px}nav{gap:13px;padding:0 0 12px;overflow:auto;font-size:12px}.brand strong{font-size:18px}.hero{padding-top:28px}.hero-copy{font-size:15px}.hero-art{min-height:250px}.bowl{width:170px;height:170px;font-size:78px}.section-heading{align-items:flex-start;flex-direction:column}.section-heading p{display:none}.filters{flex-wrap:wrap;overflow:visible}.search{order:2;width:100%;margin:5px 0 0}.grid{grid-template-columns:1fr}.food-art{height:190px}.section{padding:28px 0 38px}}
+@media(max-width:520px){.catalog-switch{flex-direction:column;gap:8px}.catalog-tab{padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -81,7 +87,7 @@ footer small{color:#d2c2b5}
 <header>
  <div class="wrap brandrow">
   <a class="brand" href="#" aria-label="Sabores de Casa, início"><span class="mark" aria-hidden="true">♨</span><span><strong>Sabores de Casa</strong><small>Receitas para compartilhar</small></span></a>
-  <nav aria-label="Navegação principal"><a href="#receitas">Todas as receitas</a><a href="#maranhao">Cozinha brasileira</a><a href="#sobre">Sobre</a></nav>
+  <nav aria-label="Navegação principal"><a href="#receitas">Catálogos</a><a href="#maranhao">Brasil e mundo</a><a href="#sobre">Sobre</a></nav>
  </div>
 </header>
 <main>
@@ -90,7 +96,11 @@ footer small{color:#d2c2b5}
   <div class="hero-art" role="img" aria-label="Ilustração de uma tigela com comida caseira"><div class="bowl" aria-hidden="true">🍲</div><span class="art-label">feito com afeto</span></div>
  </section>
  <section class="section wrap" id="receitas">
-  <div class="section-heading"><div><span class="eyebrow">Inspire-se e cozinhe</span><h2>Encontre sua próxima receita</h2></div><p id="recipe-count">Receitas para todos os gostos.</p></div>
+  <div class="section-heading"><div><span class="eyebrow">Inspire-se e cozinhe</span><h2 id="catalog-title">Catálogo brasileiro</h2></div><p id="recipe-count">Receitas para todos os gostos.</p></div>
+  <div class="catalog-switch" role="group" aria-label="Escolha um catálogo">
+   <button class="catalog-tab" type="button" data-catalog="brasileira" aria-pressed="true">🇧🇷 Receitas brasileiras<small>Sabores regionais, incluindo o Maranhão</small></button>
+   <button class="catalog-tab" type="button" data-catalog="internacional" aria-pressed="false">🌎 Receitas internacionais<small>Pratos de várias cozinhas do mundo</small></button>
+  </div>
   <div class="filters" role="group" aria-label="Filtrar receitas">
    <button class="filter" type="button" data-filter="todas" aria-pressed="true">Todas</button>
    <button class="filter" type="button" data-filter="cafe" aria-pressed="false">Café da manhã</button>
@@ -102,32 +112,32 @@ footer small{color:#d2c2b5}
    <input class="search" id="recipe-search" type="search" placeholder="Buscar receita..." aria-label="Buscar receita">
   </div>
   <div class="grid" id="recipe-grid" aria-live="polite">
-   <article class="card" data-categories="maranhao almoco" data-search="arroz de cuxá maranhão camarão vinagreira">
+   <article class="card" data-region="brasileira" data-categories="maranhao almoco" data-search="arroz de cuxá maranhão camarão vinagreira">
     <div class="food-art" role="img" aria-label="Arroz de cuxá">🍚</div><div class="card-content"><div class="card-meta"><span>Maranhão</span><span>Prato principal</span></div><h3>Arroz de cuxá</h3><p>Um clássico maranhense com vinagreira, camarão seco e o azedinho especial do cuxá.</p><span class="time">⏱ 45 min · Serve 4</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>2 xícaras de arroz</li><li>1 maço de vinagreira (folhas)</li><li>150 g de camarão seco dessalgado</li><li>1 tomate, 1 cebola e 2 dentes de alho</li><li>2 colheres de gergelim tostado</li><li>1 colher de farinha de mandioca e cheiro-verde</li></ul><h4>Preparo</h4><ol><li>Cozinhe o arroz como de costume e reserve.</li><li>Ferva as folhas de vinagreira por alguns minutos, escorra e pique.</li><li>Refogue alho, cebola e tomate. Junte o camarão, a vinagreira, o gergelim e a farinha.</li><li>Misture ao arroz, ajuste o sal e finalize com cheiro-verde.</li></ol></div></details>
     </div>
    </article>
-   <article class="card" data-categories="sobremesa cafe" data-search="bolo de macaxeira mandioca coco doce">
+   <article class="card" data-region="brasileira" data-categories="sobremesa cafe" data-search="bolo de macaxeira mandioca coco doce">
     <div class="food-art" role="img" aria-label="Bolo de macaxeira">🍰</div><div class="card-content"><div class="card-meta"><span>Da família</span><span>Doce</span></div><h3>Bolo de macaxeira</h3><p>Úmido por dentro, douradinho por fora e com coco para acompanhar o café.</p><span class="time">⏱ 1 h 15 min · Serve 10</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>1 kg de macaxeira crua ralada</li><li>3 ovos</li><li>2 xícaras de açúcar</li><li>200 ml de leite de coco</li><li>2 colheres de manteiga derretida</li><li>100 g de coco ralado e uma pitada de sal</li></ul><h4>Preparo</h4><ol><li>Aqueça o forno a 180 °C e unte uma forma média.</li><li>Misture os ovos, o açúcar, o leite de coco e a manteiga.</li><li>Acrescente a macaxeira, o coco e o sal. Despeje na forma.</li><li>Asse por cerca de 55 minutos, até dourar e firmar. Espere amornar antes de servir.</li></ol></div></details>
     </div>
    </article>
-   <article class="card" data-categories="maranhao almoco" data-search="peixada maranhense peixe leite coco">
+   <article class="card" data-region="brasileira" data-categories="maranhao almoco" data-search="peixada maranhense peixe leite coco">
     <div class="food-art" role="img" aria-label="Peixada maranhense">🐟</div><div class="card-content"><div class="card-meta"><span>Maranhão</span><span>Prato principal</span></div><h3>Peixada maranhense</h3><p>Peixe cozido com legumes e leite de coco: comida de panela para reunir todo mundo.</p><span class="time">⏱ 50 min · Serve 4</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>800 g de peixe em postas firmes</li><li>1 cebola, 2 tomates e 1 pimentão em rodelas</li><li>2 batatas e 2 ovos cozidos</li><li>200 ml de leite de coco</li><li>Suco de 1 limão, coentro, sal e pimenta</li><li>1 colher de azeite</li></ul><h4>Preparo</h4><ol><li>Tempere o peixe com limão e sal por 15 minutos.</li><li>Em uma panela, faça camadas de cebola, tomate, pimentão e batata.</li><li>Disponha o peixe, regue com leite de coco e azeite e cozinhe tampado em fogo baixo por 20 a 25 minutos.</li><li>Finalize com coentro e ovos cozidos. Sirva quando o peixe estiver cozido e macio.</li></ol></div></details>
     </div>
    </article>
-   <article class="card" data-categories="sobremesa" data-search="cocada cremosa coco sobremesa">
+   <article class="card" data-region="brasileira" data-categories="sobremesa" data-search="cocada cremosa coco sobremesa">
     <div class="food-art" role="img" aria-label="Cocada cremosa">🥥</div><div class="card-content"><div class="card-meta"><span>Doce brasileiro</span><span>Doce</span></div><h3>Cocada cremosa</h3><p>Poucos ingredientes, preparo fácil e um docinho de coco para qualquer hora.</p><span class="time">⏱ 30 min · Serve 6</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>2 xícaras de coco fresco ralado</li><li>1 lata de leite condensado</li><li>½ xícara de leite</li><li>1 colher de manteiga</li></ul><h4>Preparo</h4><ol><li>Leve todos os ingredientes ao fogo baixo em uma panela.</li><li>Mexa sem parar por 15 a 20 minutos, até engrossar e soltar do fundo.</li><li>Sirva morna de colher ou deixe esfriar para uma cocada mais firme.</li></ol></div></details>
     </div>
    </article>
-   <article class="card" data-categories="maranhao almoco" data-search="torta de camarão maranhense camarão">
+   <article class="card" data-region="brasileira" data-categories="maranhao almoco" data-search="torta de camarão maranhense camarão">
     <div class="food-art" role="img" aria-label="Torta de camarão">🍤</div><div class="card-content"><div class="card-meta"><span>Maranhão</span><span>Prato principal</span></div><h3>Torta de camarão</h3><p>Recheio bem temperado e massa dourada: uma receita especial para o almoço.</p><span class="time">⏱ 1 h · Serve 6</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>500 g de camarão limpo</li><li>1 cebola, 2 tomates e cheiro-verde</li><li>2 colheres de azeite e 1 colher de farinha de trigo</li><li>2 xícaras de farinha de trigo</li><li>100 g de manteiga gelada e 1 ovo</li><li>3 a 4 colheres de água gelada e sal</li></ul><h4>Preparo</h4><ol><li>Para a massa, misture a farinha e uma pitada de sal com a manteiga. Junte o ovo e água aos poucos até formar uma massa. Leve à geladeira por 20 minutos.</li><li>Refogue cebola e tomate no azeite. Acrescente o camarão e cozinhe até ficar rosado.</li><li>Polvilhe a farinha, mexa até o recheio encorpar e finalize com cheiro-verde. Deixe esfriar.</li><li>Forre uma forma com parte da massa, coloque o recheio, cubra com o restante e asse a 180 °C por 35 a 40 minutos.</li></ol></div></details>
     </div>
    </article>
-   <article class="card" data-categories="almoco vegetariano" data-search="farofa banana da terra acompanhamento">
+   <article class="card" data-region="brasileira" data-categories="almoco vegetariano" data-search="farofa banana da terra acompanhamento">
     <div class="food-art" role="img" aria-label="Farofa de banana-da-terra">🍌</div><div class="card-content"><div class="card-meta"><span>Acompanhamento</span><span>Fácil</span></div><h3>Farofa de banana-da-terra</h3><p>Levemente adocicada e crocante, combina com feijão, peixe e almoço de domingo.</p><span class="time">⏱ 20 min · Serve 4</span>
      <details><summary>Ver receita</summary><div class="recipe"><h4>Ingredientes</h4><ul><li>2 bananas-da-terra maduras, mas firmes</li><li>2 colheres de manteiga</li><li>1½ xícara de farinha de mandioca</li><li>½ cebola picada, sal e cheiro-verde</li></ul><h4>Preparo</h4><ol><li>Corte as bananas em cubos e doure na manteiga. Reserve.</li><li>Na mesma panela, refogue a cebola até ficar macia.</li><li>Acrescente a farinha aos poucos e mexa até ficar levemente tostada.</li><li>Volte a banana à panela, ajuste o sal e finalize com cheiro-verde.</li></ol></div></details>
     </div>
@@ -142,11 +152,14 @@ footer small{color:#d2c2b5}
 <footer><div class="wrap"><strong>Sabores de Casa</strong><small>Receitas para todos os gostos · Feito com carinho</small><a href="#receitas">Voltar às receitas ↑</a></div></footer>
 <script>
 const filters = document.querySelectorAll(".filter");
+const catalogs = document.querySelectorAll(".catalog-tab");
 const search = document.querySelector("#recipe-search");
 const recipeGrid = document.querySelector("#recipe-grid");
 const emptyState = document.querySelector("#empty-state");
 const recipeCount = document.querySelector("#recipe-count");
+const catalogTitle = document.querySelector("#catalog-title");
 let activeFilter = "todas";
+let activeCatalog = "brasileira";
 const normalizeText = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
 
 const extraRecipes = [
@@ -173,11 +186,29 @@ const extraRecipes = [
   ["Panqueca americana","🥞","Café da manhã",["cafe","vegetariano"],"Panquecas fofinhas para servir com frutas, mel ou geleia.","20 min","8 unidades",["1 xícara de farinha de trigo","1 colher de sopa de açúcar","1 colher de chá de fermento","1 ovo","¾ de xícara de leite","1 colher de manteiga derretida"],["Misture farinha, açúcar e fermento em uma tigela.","Acrescente ovo, leite e manteiga e mexa apenas até combinar.","Doure pequenas porções em frigideira untada, virando quando surgirem bolhas.","Sirva com a cobertura que preferir."],"panqueca americana café da manhã"],
   ["Arroz doce","🍚","Doce brasileiro",["sobremesa","cafe"],"Cremoso, perfumado com canela e bom quente ou gelado.","45 min","6",["1 xícara de arroz","2 xícaras de água","1 litro de leite","1 lata de leite condensado","Canela em pau e em pó"],["Cozinhe o arroz com água e canela em pau até ficar macio.","Acrescente o leite e cozinhe em fogo baixo, mexendo de vez em quando.","Junte o leite condensado e cozinhe até ficar cremoso.","Sirva com canela em pó."],"arroz doce canela sobremesa"],
   ["Bruschetta de tomate","🍅","Entrada italiana",["lanche","vegetariano"],"Pão tostado com tomate temperado, manjericão e azeite.","15 min","4",["1 baguete em fatias","2 tomates maduros em cubinhos","Folhas de manjericão","2 colheres de azeite","1 dente de alho, sal e pimenta"],["Misture tomate, manjericão, azeite, sal e pimenta.","Toste as fatias de pão até ficarem crocantes.","Esfregue levemente o alho no pão ainda quente.","Cubra com a mistura de tomate e sirva."],"bruschetta tomate manjericao italiana"],
+  ["Tacos de frango","🌮","Cozinha mexicana",["almoco","lanche"],"Tortilhas recheadas com frango temperado, tomate e abacate.","35 min","4",["8 tortilhas de milho","400 g de frango em tiras","1 colher de páprica e cominho","1 tomate picado","1 avocado ou abacate em fatias","Suco de limão e folhas de coentro"],["Tempere o frango com páprica, cominho, sal e limão.","Doure o frango em uma frigideira até ficar completamente cozido.","Aqueça as tortilhas e recheie com frango, tomate e abacate.","Finalize com coentro e sirva com limão."],"tacos mexicano frango avocado"],
+  ["Pizza margherita","🍕","Cozinha italiana",["almoco","lanche","vegetariano"],"Pizza clássica com tomate, muçarela e manjericão fresco.","1 h 30 min","2 pizzas",["500 g de farinha de trigo","7 g de fermento biológico seco","300 ml de água morna","200 g de molho de tomate","300 g de muçarela","Manjericão, azeite e sal"],["Misture farinha, fermento, água e sal. Sove até formar uma massa lisa e deixe crescer por 1 hora.","Divida a massa e abra em discos finos.","Espalhe molho e muçarela. Asse no forno bem quente até a borda dourar.","Finalize com manjericão e um fio de azeite."],"pizza margherita italiana"],
+  ["Espaguete à carbonara","🍝","Cozinha italiana",["almoco"],"Massa envolvida em molho cremoso de ovos, queijo e pimenta-do-reino.","30 min","4",["400 g de espaguete","150 g de pancetta ou bacon em cubos","3 ovos e 1 gema","¾ de xícara de parmesão ralado","Pimenta-do-reino e sal"],["Cozinhe o espaguete em água salgada até ficar al dente.","Doure a pancetta em uma frigideira e desligue o fogo.","Bata os ovos com o parmesão e bastante pimenta.","Misture a massa quente à pancetta e incorpore os ovos fora do fogo, mexendo rapidamente. Ajuste a textura com água do cozimento."],"carbonara espaguete italiano massa"],
+  ["Yakisoba de legumes","🍜","Cozinha japonesa",["almoco","vegetariano"],"Macarrão salteado com legumes crocantes e molho oriental simples.","30 min","4",["300 g de macarrão para yakisoba","1 cenoura em tiras","1 xícara de brócolis","1 xícara de repolho fatiado","4 colheres de molho shoyu","1 colher de óleo de gergelim"],["Cozinhe o macarrão conforme a embalagem e escorra.","Salteie cenoura e brócolis em uma wok ou frigideira grande.","Junte repolho, macarrão, shoyu e óleo de gergelim.","Misture em fogo alto por alguns minutos e sirva."],"yakisoba japones macarrao legumes"],
+  ["Curry de grão-de-bico","🍛","Cozinha indiana",["almoco","vegetariano"],"Grão-de-bico em molho aromático de tomate, especiarias e leite de coco.","40 min","4",["2 xícaras de grão-de-bico cozido","1 cebola picada","2 tomates picados","200 ml de leite de coco","1 colher de curry em pó","Alho, gengibre, sal e coentro"],["Refogue cebola, alho e gengibre em um fio de óleo.","Adicione o curry e os tomates e cozinhe até formar um molho.","Junte o grão-de-bico e o leite de coco. Cozinhe por 15 minutos.","Ajuste o sal e finalize com coentro. Sirva com arroz."],"curry indiano grao de bico vegetariano"],
+  ["Falafel assado","🧆","Cozinha do Oriente Médio",["almoco","lanche","vegetariano"],"Bolinhos de grão-de-bico com ervas e especiarias, assados até dourar.","50 min","16 unidades",["2 xícaras de grão-de-bico seco, deixado de molho por 12 horas","½ cebola","2 dentes de alho","½ xícara de salsinha","1 colher de cominho","Sal, pimenta e 1 colher de azeite"],["Escorra bem o grão-de-bico demolhado; não use grão cozido nesta receita.","Processe com cebola, alho, salsinha e temperos até obter uma mistura granulada que modele.","Faça bolinhos, pincele com azeite e coloque em assadeira.","Asse a 220 °C por 25 a 30 minutos, virando na metade do tempo."],"falafel arabe oriente medio grão de bico"],
+  ["Ratatouille","🍆","Cozinha francesa",["almoco","vegetariano"],"Legumes assados lentamente com ervas, azeite e molho de tomate.","1 h 15 min","4",["1 berinjela em rodelas finas","1 abobrinha em rodelas","1 pimentão em tiras","1 xícara de molho de tomate","Azeite, tomilho, sal e pimenta"],["Espalhe o molho de tomate no fundo de uma assadeira.","Disponha berinjela, abobrinha e pimentão alternadamente em camadas.","Regue com azeite, tempere com tomilho, sal e pimenta.","Cubra e asse a 180 °C por 40 minutos; descubra e asse até dourar."],"ratatouille frances legumes"],
+  ["Paella de legumes","🥘","Cozinha espanhola",["almoco","vegetariano"],"Arroz amarelinho com legumes, açafrão e um toque de limão.","50 min","4",["1½ xícara de arroz","1 cebola e 2 dentes de alho","1 pimentão vermelho em tiras","1 xícara de ervilhas","3 xícaras de caldo de legumes","Açafrão, páprica, azeite e limão"],["Refogue cebola, alho e pimentão em uma panela larga.","Junte arroz, açafrão e páprica e mexa para envolver os grãos.","Adicione caldo quente e ervilhas. Cozinhe sem mexer até o arroz absorver o líquido.","Descanse por 5 minutos e sirva com limão."],"paella espanhola arroz legumes"],
+  ["Shakshuka","🍳","Cozinha do Norte da África",["cafe","almoco","vegetariano"],"Ovos cozidos em molho temperado de tomate e pimentão, servidos na própria panela.","35 min","3",["1 cebola fatiada","1 pimentão vermelho em tiras","4 tomates picados","4 ovos","1 colher de páprica e ½ colher de cominho","Azeite, sal e salsinha"],["Refogue cebola e pimentão no azeite até amaciarem.","Adicione tomates, páprica, cominho e sal. Cozinhe até formar um molho espesso.","Faça cavidades no molho e quebre um ovo em cada uma.","Tampe e cozinhe até as claras firmarem. Finalize com salsinha."],"shakshuka norte africa ovos"],
+  ["Salada grega","🥗","Cozinha grega",["almoco","vegetariano"],"Salada fresca de pepino, tomate, azeitona e queijo feta.","15 min","4",["1 pepino em cubos","3 tomates em pedaços","½ cebola roxa fatiada","½ xícara de azeitonas pretas","150 g de queijo feta","Azeite, orégano e limão"],["Corte os vegetais e coloque em uma travessa.","Acrescente azeitonas e queijo feta em cubos.","Tempere com azeite, orégano e algumas gotas de limão.","Sirva fresca."],"salada grega feta mediterranea"],
+  ["Tiramisu","☕","Sobremesa italiana",["sobremesa"],"Camadas de biscoito embebido em café e creme suave de mascarpone.","40 min + geladeira","8",["250 g de queijo mascarpone","3 ovos separados","½ xícara de açúcar","200 g de biscoito champanhe","1 xícara de café forte frio","Cacau em pó"],["Bata as gemas com açúcar até ficarem claras e misture ao mascarpone.","Bata as claras em neve e incorpore delicadamente ao creme.","Passe rapidamente os biscoitos no café e monte camadas com o creme.","Gele por pelo menos 4 horas e polvilhe cacau antes de servir. Use ovos pasteurizados se preferir evitar ovos crus."],"tiramisu sobremesa italiana café"],
 ];
+
+const internationalRecipeNames = new Set([
+  "Macarrão alho e óleo","Guacamole","Lasanha de berinjela","Risoto de cogumelos","Panqueca americana","Bruschetta de tomate",
+  "Tacos de frango","Pizza margherita","Espaguete à carbonara","Yakisoba de legumes","Curry de grão-de-bico","Falafel assado",
+  "Ratatouille","Paella de legumes","Shakshuka","Salada grega","Tiramisu"
+]);
 
 function createRecipeCard([name, emoji, label, categories, description, time, serves, ingredients, steps, keywords]) {
   const card = document.createElement("article");
   card.className = "card";
+  card.dataset.region = internationalRecipeNames.has(name) ? "internacional" : "brasileira";
   card.dataset.categories = categories.join(" ");
   card.dataset.search = normalizeText(`${name} ${description} ${keywords}`);
   const ingredientList = ingredients.map((item) => `<li>${item}</li>`).join("");
@@ -195,15 +226,30 @@ function updateRecipes() {
   const cards = recipeGrid.querySelectorAll(".card");
   let visibleCount = 0;
   cards.forEach((card) => {
+    const matchesCatalog = card.dataset.region === activeCatalog;
     const matchesCategory = activeFilter === "todas" || card.dataset.categories.split(" ").includes(activeFilter);
     const matchesSearch = normalizeText(card.dataset.search).includes(query);
-    const visible = matchesCategory && matchesSearch;
+    const visible = matchesCatalog && matchesCategory && matchesSearch;
     card.hidden = !visible;
     if (visible) visibleCount++;
   });
   emptyState.hidden = visibleCount > 0;
-  recipeCount.textContent = `${visibleCount} de ${cards.length} receitas`;
+  recipeCount.textContent = `${visibleCount} receitas neste catálogo`;
 }
+
+catalogs.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeCatalog = button.dataset.catalog;
+    catalogTitle.textContent = activeCatalog === "brasileira" ? "Catálogo brasileiro" : "Catálogo internacional";
+    catalogs.forEach((catalog) => catalog.setAttribute("aria-pressed", String(catalog === button)));
+    activeFilter = "todas";
+    filters.forEach((filter) => {
+      filter.hidden = activeCatalog === "internacional" && filter.dataset.filter === "maranhao";
+      filter.setAttribute("aria-pressed", String(filter.dataset.filter === "todas"));
+    });
+    updateRecipes();
+  });
+});
 
 filters.forEach((button) => {
   button.addEventListener("click", () => {
