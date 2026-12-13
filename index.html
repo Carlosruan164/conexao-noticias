@@ -16,6 +16,7 @@ button,input{font:inherit}
 .wrap{width:min(1120px,92%);margin:auto}
 .top{background:var(--green);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 0}
 .top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.views-counter{letter-spacing:0;text-transform:none}
 header{background:#fffaf2ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
 .brandrow{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:11px}
@@ -83,7 +84,7 @@ footer small{color:#d2c2b5}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>Receitas feitas com carinho</span><span>Sabores da nossa cozinha, para dividir à mesa</span></div></div>
+<div class="top"><div class="wrap"><span>Receitas feitas com carinho</span><span>Sabores da nossa cozinha, para dividir à mesa</span><span class="views-counter" aria-live="polite">👁 <strong id="busuanzi_value_site_pv">--</strong> visualizações</span></div></div>
 <header>
  <div class="wrap brandrow">
   <a class="brand" href="#" aria-label="Sabores de Casa, início"><span class="mark" aria-hidden="true">♨</span><span><strong>Sabores de Casa</strong><small>Receitas para compartilhar</small></span></a>
@@ -261,5 +262,6 @@ filters.forEach((button) => {
 search.addEventListener("input", updateRecipes);
 updateRecipes();
 </script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
