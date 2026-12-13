@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jogo da memória Conexão Notícias. Encontre todos os pares dos símbolos esportivos e culturais.">
+<title>Jogo da memória | Conexão Notícias</title>
+<style>
+:root{--navy:#10243a;--blue:#176b87;--cyan:#25a6a1;--ink:#172433;--muted:#647383;--paper:#f4f7f9;--line:#dfe7ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit}.wrap{width:min(760px,92%);margin:auto}
+header,footer{background:var(--navy);color:#d9e7ef;padding:20px 0}header strong{font-size:20px}header a,footer a{color:#9ee6df;text-decoration:none}
+main{padding:34px 0 54px;text-align:center}
+h1{color:var(--navy);margin:0 0 6px}.intro{color:var(--muted);margin:0 0 20px}
+.panel{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.score{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:bold}
+button{border:0;border-radius:8px;background:var(--cyan);color:#fff;font-weight:bold;padding:11px 16px;cursor:pointer}button:hover{background:#1b8d88}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(480px,100%);margin:auto}
+.card{aspect-ratio:1;border:0;border-radius:12px;padding:0;background:#173e5a;color:#fff;font-size:clamp(28px,8vw,44px);box-shadow:0 4px 10px #10243a22;position:relative;transform-style:preserve-3d;transition:transform .25s}
+.card:before{content:"CN";position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#176b87,#25a6a1);backface-visibility:hidden}
+.card span{opacity:0;transition:opacity .1s}.card.flipped,.card.matched{transform:rotateY(180deg)}.card.flipped span,.card.matched span{opacity:1}
+.card.flipped:before,.card.matched:before{opacity:0}.card.matched{background:#dff5ef;color:#176b87;box-shadow:0 0 0 3px #25a6a166}
+.message{min-height:28px;color:var(--navy);font-weight:bold;margin:16px 0 0}
+@media(max-width:420px){.board{gap:7px}.score{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Conexão Notícias</strong> · <a href="index.html">Página inicial</a></div></header>
+<main class="wrap">
+  <h1>Jogo da memória</h1>
+  <p class="intro">Encontre os oito pares iguais.</p>
+  <div class="panel"><div class="score">Jogadas: <span id="moves">0</span></div><div class="score">Pares: <span id="pairs">0</span>/8</div><button id="restart" type="button">Recomeçar</button></div>
+  <div class="board" id="board" aria-label="Tabuleiro do jogo da memória"></div>
+  <p class="message" id="message" role="status"></p>
+</main>
+<footer><div class="wrap"><strong>Conexão Notícias</strong> · <a href="como-publicar.html">Como publicar notícias</a></div></footer>
+<script>
+const symbols=["⚽","🎵","📍","🏛️","📚","⚡","🌊","🎙️"];
+let first=null,second=null,locked=false,moves=0,pairs=0;
+
+function shuffle(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function start(){
+  const board=document.getElementById("board");
+  board.replaceChildren();
+  first=null;second=null;locked=false;moves=0;pairs=0;
+  document.getElementById("moves").textContent="0";
+  document.getElementById("pairs").textContent="0";
+  document.getElementById("message").textContent="";
+  shuffle([...symbols,...symbols]).forEach((symbol,index)=>{
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="card";
+    card.dataset.symbol=symbol;
+    card.setAttribute("aria-label","Carta "+(index+1)+", virada para baixo");
+    card.innerHTML="<span>"+symbol+"</span>";
+    card.addEventListener("click",flip);
+    board.appendChild(card);
+  });
+}
+
+function flip(event){
+  const card=event.currentTarget;
+  if(locked||card===first||card.classList.contains("matched")) return;
+  card.classList.add("flipped");
+  card.setAttribute("aria-label","Carta virada: "+card.dataset.symbol);
+  if(!first){first=card;return;}
+  second=card;moves++;
+  document.getElementById("moves").textContent=moves;
+  if(first.dataset.symbol===second.dataset.symbol){
+    first.classList.add("matched");
+    second.classList.add("matched");
+    first.setAttribute("aria-label","Par encontrado: "+first.dataset.symbol);
+    second.setAttribute("aria-label","Par encontrado: "+second.dataset.symbol);
+    pairs++;
+    document.getElementById("pairs").textContent=pairs;
+    first=null;second=null;
+    if(pairs===symbols.length){
+      document.getElementById("message").textContent="Parabéns! Você encontrou todos os pares em "+moves+" jogadas.";
+    }
+  }else{
+    locked=true;
+    setTimeout(()=>{
+      first.classList.remove("flipped");
+      second.classList.remove("flipped");
+      first.setAttribute("aria-label","Carta virada para baixo");
+      second.setAttribute("aria-label","Carta virada para baixo");
+      first=null;second=null;locked=false;
+    },700);
+  }
+}
+
+document.getElementById("restart").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>
